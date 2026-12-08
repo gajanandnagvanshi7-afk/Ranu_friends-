@@ -154,4 +154,38 @@ window.onload=function(){
 </script>
 
 </body>
-  </html>
+<!-- Ranu Friends Login Section -->
+<div class="box">
+<h2>🔐 Create Account</h2>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="createAccount()">Sign Up</button>
+<button onclick="login()">Login</button>
+<p id="message"></p>
+</div>
+
+<script>
+function createAccount(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+if(!email || !password){
+alert("Email aur Password bhariye");
+return;
+}
+localStorage.setItem("ranuEmail",email);
+localStorage.setItem("ranuPassword",password);
+document.getElementById("message").innerText="Account created!";
+}
+
+function login(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+if(email===localStorage.getItem("ranuEmail") &&
+password===localStorage.getItem("ranuPassword")){
+document.getElementById("message").innerText="Login successful!";
+}else{
+document.getElementById("message").innerText="Wrong details!";
+}
+}
+ </script>
+</html>
