@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranu Friends</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial;
+ background:#f5efff;
+ color:#292044;
+}
+header{
+ background:linear-gradient(120deg,#7928ca,#ff55a5);
+ color:white;
+ text-align:center;
+ padding:25px;
+ border-radius:0 0 25px 25px;
+}
+header h1{font-size:30px}
+.box{
+ background:white;
+ margin:15px;
+ padding:20px;
+ border-radius:18px;
+ box-shadow:0 3px 12px #ddd;
+}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:10px;
+ margin:8px 0;
+}
+button{
+ background:#862bd0;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:10px;
+ margin:5px;
+}
+h2{color:#7928ca}
+.club{
+ background:#f5eaff;
+ padding:15px;
+ border-radius:12px;
+ margin:10px 0;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💜 Ranu Friends</h1>
+<p>Make Friends • Share Interests • Learn Together</p>
+</header>
+
+<div class="box">
+<h2>Welcome Friends 👋</h2>
+<p>अपनी प्रोफाइल बनाएं और नए दोस्तों से जुड़ें।</p>
+
+<input id="name" placeholder="अपना नाम लिखें">
+
+<button onclick="register()">Register</button>
+
+<h3 id="welcome"></h3>
+</div>
+
+<div class="box">
+<h2>🌟 My Profile</h2>
+<p id="profile">अभी प्रोफाइल नहीं बनी है।</p>
+</div>
+
+<div class="box">
+<h2>🎯 Interest Groups</h2>
+
+<div class="club">
+<h3>📚 Study Club</h3>
+<p>पढ़ाई और ज्ञान की बातें करें।</p>
+<button onclick="join('Study Club')">Join</button>
+</div>
+
+<div class="club">
+<h3>🎮 Gaming Club</h3>
+<p>गेमिंग के शौकीनों का ग्रुप।</p>
+<button onclick="join('Gaming Club')">Join</button>
+</div>
+
+</div>
+
+<div class="box">
+<h2>👥 My Groups</h2>
+<p id="groups">आपने अभी कोई ग्रुप जॉइन नहीं किया।</p>
+</div>
+
+<div class="box">
+<h2>🛡️ Safety</h2>
+<button onclick="alert('Report सुविधा जल्द उपलब्ध होगी।')">
+Report
+</button>
+<button onclick="alert('Block सुविधा जल्द उपलब्ध होगी।')">
+Block
+</button>
+</div>
+
+<footer>
+<p>💜 Ranu Friends 2026</p>
+<p>Made with Love</p>
+</footer>
+
+<script>
+function register(){
+ let n=document.getElementById("name").value.trim();
+ if(!n){
+ alert("अपना नाम लिखें");
+ return;
+ }
+ localStorage.setItem("ranuName",n);
+ document.getElementById("welcome").innerText="Welcome "+n+" 💜";
+ document.getElementById("profile").innerText="Name: "+n;
+}
+
+function join(group){
+ let old=JSON.parse(localStorage.getItem("groups")||"[]");
+ if(!old.includes(group)){
+ old.push(group);
+ localStorage.setItem("groups",JSON.stringify(old));
+ }
+ document.getElementById("groups").innerText=old.join(" | ");
+ alert(group+" Joined!");
+}
+
+window.onload=function(){
+ let n=localStorage.getItem("ranuName");
+ if(n){
+ document.getElementById("welcome").innerText="Welcome "+n+" 💜";
+ document.getElementById("profile").innerText="Name: "+n;
+ }
+ let g=JSON.parse(localStorage.getItem("groups")||"[]");
+ if(g.length){
+ document.getElementById("groups").innerText=g.join(" | ");
+ }
+}
+</script>
+
+</body>
+  </html>
