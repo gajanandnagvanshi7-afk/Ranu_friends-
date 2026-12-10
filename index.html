@@ -261,4 +261,42 @@ document.getElementById("friendResult").innerText=
 }
 }
 </script>
+<section class="box" id="profile">
+<h2>📸 My Profile</h2>
+
+<img id="myPhoto"
+src="https://via.placeholder.com/150"
+style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+
+<br><br>
+
+<input type="text" id="myName" placeholder="अपना नाम लिखें">
+
+<br><br>
+
+<input type="file" id="photoInput" accept="image/*">
+
+<br><br>
+
+<button onclick="saveProfile()">Save Profile 💜</button>
+
+<h3 id="showName"></h3>
+</section>
+
+<script>
+function saveProfile(){
+let name=document.getElementById("myName").value;
+let file=document.getElementById("photoInput").files[0];
+
+document.getElementById("showName").innerText=name;
+
+if(file){
+let reader=new FileReader();
+reader.onload=function(e){
+document.getElementById("myPhoto").src=e.target.result;
+};
+reader.readAsDataURL(file);
+}
+}
+</script>
 </body></html>
