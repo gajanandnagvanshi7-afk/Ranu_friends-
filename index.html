@@ -188,4 +188,32 @@ document.getElementById("message").innerText="Wrong details!";
 }
 }
  </script>
-</html>
+
+<section class="box" id="chat">
+  <h2>💬 Ranu Friends Chat</h2>
+
+  <div id="chatMessages" style="height:200px;overflow:auto;background:#f5eaff;padding:10px;border-radius:10px">
+    <p>💜 Welcome to Ranu Friends!</p>
+  </div>
+
+  <input id="chatInput" placeholder="अपना मैसेज लिखें">
+
+  <button onclick="sendChat()">Send 💌</button>
+</section>
+
+<script>
+function sendChat(){
+  let input=document.getElementById("chatInput");
+  let msg=input.value.trim();
+
+  if(msg==="") return;
+
+  let p=document.createElement("p");
+  p.textContent="💜 You: "+msg;
+
+  document.getElementById("chatMessages").appendChild(p);
+
+  input.value="";
+}
+</script>
+</body></html>
