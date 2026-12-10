@@ -216,4 +216,49 @@ function sendChat(){
   input.value="";
 }
 </script>
+<div class="box">
+<h2>👥 Find Friends</h2>
+
+<input id="searchFriend" placeholder="दोस्त का नाम खोजें">
+
+<button onclick="findFriend()">Search 🔍</button>
+
+<p id="friendResult"></p>
+
+</div>
+
+<script>
+function findFriend(){
+let name=document.getElementById("searchFriend").value.trim();
+
+if(name===""){
+document.getElementById("friendResult").innerText="नाम लिखें";
+}else{
+document.getElementById("friendResult").innerText=
+"💜 "+name+" की प्रोफाइल खोजी गई!";
+}
+}
+ </script><div class="box">
+<h2>👥 Find Friends</h2>
+
+<input id="searchFriend" placeholder="दोस्त का नाम खोजें">
+
+<button onclick="findFriend()">Search 🔍</button>
+
+<p id="friendResult"></p>
+
+</div>
+
+<script>
+function findFriend(){
+let name=document.getElementById("searchFriend").value.trim();
+
+if(name===""){
+document.getElementById("friendResult").innerText="नाम लिखें";
+}else{
+document.getElementById("friendResult").innerText=
+"💜 "+name+" की प्रोफाइल खोजी गई!";
+}
+}
+</script>
 </body></html>
