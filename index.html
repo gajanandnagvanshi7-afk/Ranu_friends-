@@ -298,5 +298,43 @@ document.getElementById("myPhoto").src=e.target.result;
 reader.readAsDataURL(file);
 }
 }
+</script
+ <section class="box" id="notifications">
+  <h2>🔔 Notifications</h2>
+
+  <div id="notificationList">
+    <p>💜 Welcome to Ranu Friends!</p>
+  </div>
+
+  <button onclick="addNotification('💌 You have a new message!')">
+    New Message
+  </button>
+
+  <button onclick="addNotification('👥 New Friend Request!')">
+    Friend Request
+  </button>
+
+  <button onclick="addNotification('🎉 Welcome to Ranu Friends!')">
+    Welcome Alert
+  </button>
+
+  <button onclick="clearNotifications()">
+    Clear All
+  </button>
+</section>
+
+<script>
+function addNotification(message) {
+  let item = document.createElement("p");
+  item.textContent = message;
+
+  document.getElementById("notificationList")
+  .prepend(item);
+}
+
+function clearNotifications() {
+  document.getElementById("notificationList").innerHTML =
+  "<p>No new notifications 💜</p>";
+}
 </script>
 </body></html>
