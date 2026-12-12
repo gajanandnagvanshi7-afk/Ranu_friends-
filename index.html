@@ -1,340 +1,203 @@
+
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ranu Friends</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANUR EDITOR</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial;
- background:#f5efff;
- color:#292044;
+body{margin:0;background:#10121c;color:white;font-family:Arial}
+header{background:#171b2c;padding:20px;text-align:center;color:#00eaff;font-size:27px;font-weight:bold}
+.container{padding:15px;max-width:700px;margin:auto}
+.card{background:#1d2235;padding:15px;border-radius:15px;margin-bottom:15px}
+button,.upload{
+background:#00bcd4;color:#000;border:0;
+padding:12px;border-radius:8px;font-weight:bold;
+margin:4px;cursor:pointer;
 }
-header{
- background:linear-gradient(120deg,#7928ca,#ff55a5);
- color:white;
- text-align:center;
- padding:25px;
- border-radius:0 0 25px 25px;
-}
-header h1{font-size:30px}
-.box{
- background:white;
- margin:15px;
- padding:20px;
- border-radius:18px;
- box-shadow:0 3px 12px #ddd;
-}
-input{
- width:100%;
- padding:13px;
- border:1px solid #ccc;
- border-radius:10px;
- margin:8px 0;
-}
-button{
- background:#862bd0;
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:10px;
- margin:5px;
-}
-h2{color:#7928ca}
-.club{
- background:#f5eaff;
- padding:15px;
- border-radius:12px;
- margin:10px 0;
-}
-footer{
- text-align:center;
- padding:20px;
- color:#777;
-}
+input{max-width:100%;margin:8px 0}
+canvas{max-width:100%;display:block;margin:15px auto;border-radius:10px}
+input[type=range]{width:100%}
+label{display:block;margin-top:12px}
+input[type=text]{width:100%;padding:12px;border-radius:7px}
+#download{background:#00e676;width:100%;font-size:17px}
 </style>
 </head>
-
 <body>
 
-<header>
-<h1>💜 Ranu Friends</h1>
-<p>Make Friends • Share Interests • Learn Together</p>
-</header>
+<header>ANUR EDITOR</header>
 
-<div class="box">
-<h2>Welcome Friends 👋</h2>
-<p>अपनी प्रोफाइल बनाएं और नए दोस्तों से जुड़ें।</p>
+<div class="container">
 
-<input id="name" placeholder="अपना नाम लिखें">
-
-<button onclick="register()">Register</button>
-
-<h3 id="welcome"></h3>
+<div class="card">
+<h3>📷 Upload Photo</h3>
+<input type="file" id="file" accept="image/*">
+<canvas id="canvas"></canvas>
 </div>
 
-<div class="box">
-<h2>🌟 My Profile</h2>
-<p id="profile">अभी प्रोफाइल नहीं बनी है।</p>
+<div class="card">
+<h3>🎨 Photo Filters</h3>
+<button onclick="filter('none')">Normal</button>
+<button onclick="filter('grayscale(1)')">Black White</button>
+<button onclick="filter('sepia(1)')">Vintage</button>
+<button onclick="filter('contrast(1.5)')">Contrast</button>
+<button onclick="filter('saturate(2)')">Color</button>
+<button onclick="filter('brightness(1.3)')">Bright</button>
 </div>
 
-<div class="box">
-<h2>🎯 Interest Groups</h2>
-
-<div class="club">
-<h3>📚 Study Club</h3>
-<p>पढ़ाई और ज्ञान की बातें करें।</p>
-<button onclick="join('Study Club')">Join</button>
+<div class="card">
+<h3>☀️ Adjust Photo</h3>
+<label>Brightness</label>
+<input type="range" id="bright" min="50" max="200" value="100">
+<label>Contrast</label>
+<input type="range" id="contrast" min="50" max="200" value="100">
+<label>Grayscale</label>
+<input type="range" id="gray" min="0" max="100" value="0">
 </div>
 
-<div class="club">
-<h3>🎮 Gaming Club</h3>
-<p>गेमिंग के शौकीनों का ग्रुप।</p>
-<button onclick="join('Gaming Club')">Join</button>
+<div class="card">
+<h3>✍️ Add Text</h3>
+<input type="text" id="txt" placeholder="अपना टेक्स्ट लिखें">
+<label>Text Color</label>
+<input type="color" id="color" value="#ffffff">
+<label>Text Size</label>
+<input type="range" id="size" min="15" max="100" value="35">
+<button onclick="addText()">ADD TEXT</button>
+</div>
+
+<div class="card">
+<h3>✂️ Crop Photo</h3>
+<button onclick="crop()">SQUARE CROP</button>
+<button onclick="rotate()">ROTATE</button>
+<button onclick="reset()">RESET</button>
+</div>
+
+<div class="card">
+<button id="download" onclick="download()">⬇ DOWNLOAD PHOTO</button>
 </div>
 
 </div>
-
-<div class="box">
-<h2>👥 My Groups</h2>
-<p id="groups">आपने अभी कोई ग्रुप जॉइन नहीं किया।</p>
-</div>
-
-<div class="box">
-<h2>🛡️ Safety</h2>
-<button onclick="alert('Report सुविधा जल्द उपलब्ध होगी।')">
-Report
-</button>
-<button onclick="alert('Block सुविधा जल्द उपलब्ध होगी।')">
-Block
-</button>
-</div>
-
-<footer>
-<p>💜 Ranu Friends 2026</p>
-<p>Made with Love</p>
-</footer>
 
 <script>
-function register(){
- let n=document.getElementById("name").value.trim();
- if(!n){
- alert("अपना नाम लिखें");
- return;
- }
- localStorage.setItem("ranuName",n);
- document.getElementById("welcome").innerText="Welcome "+n+" 💜";
- document.getElementById("profile").innerText="Name: "+n;
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let img=new Image();
+let loaded=false;
+let rotation=0;
+let texts=[];
+let currentFilter='none';
+
+function render(){
+if(!loaded)return;
+
+let w=img.width,h=img.height;
+if(rotation%180!==0)[w,h]=[h,w];
+
+canvas.width=w;
+canvas.height=h;
+
+ctx.save();
+ctx.translate(w/2,h/2);
+ctx.rotate(rotation*Math.PI/180);
+ctx.filter=
+`brightness(${bright.value}%) contrast(${contrast.value}%) grayscale(${gray.value}%) ${currentFilter}`;
+ctx.drawImage(img,-img.width/2,-img.height/2);
+ctx.restore();
+
+ctx.filter='none';
+
+texts.forEach(t=>{
+ctx.font=`bold ${t.size}px Arial`;
+ctx.fillStyle=t.color;
+ctx.textAlign='center';
+ctx.fillText(t.text,canvas.width/2,canvas.height/2);
+});
 }
 
-function join(group){
- let old=JSON.parse(localStorage.getItem("groups")||"[]");
- if(!old.includes(group)){
- old.push(group);
- localStorage.setItem("groups",JSON.stringify(old));
- }
- document.getElementById("groups").innerText=old.join(" | ");
- alert(group+" Joined!");
+file.onchange=e=>{
+let f=e.target.files[0];
+if(!f)return;
+let url=URL.createObjectURL(f);
+img.onload=()=>{
+loaded=true;
+rotation=0;
+texts=[];
+currentFilter='none';
+bright.value=100;
+contrast.value=100;
+gray.value=0;
+render();
+URL.revokeObjectURL(url);
+};
+img.src=url;
+};
+
+function filter(f){
+currentFilter=f;
+render();
 }
 
-window.onload=function(){
- let n=localStorage.getItem("ranuName");
- if(n){
- document.getElementById("welcome").innerText="Welcome "+n+" 💜";
- document.getElementById("profile").innerText="Name: "+n;
- }
- let g=JSON.parse(localStorage.getItem("groups")||"[]");
- if(g.length){
- document.getElementById("groups").innerText=g.join(" | ");
- }
+bright.oninput=render;
+contrast.oninput=render;
+gray.oninput=render;
+
+function addText(){
+if(!loaded)return alert('पहले फोटो अपलोड करो');
+let text=document.getElementById('txt').value;
+if(!text)return;
+texts.push({
+text:text,
+color:document.getElementById('color').value,
+size:Number(document.getElementById('size').value)
+});
+render();
+}
+
+function crop(){
+if(!loaded)return;
+let s=Math.min(canvas.width,canvas.height);
+let x=(canvas.width-s)/2;
+let y=(canvas.height-s)/2;
+let temp=document.createElement('canvas');
+temp.width=s;
+temp.height=s;
+temp.getContext('2d').drawImage(canvas,x,y,s,s,0,0,s,s);
+img.onload=()=>{
+rotation=0;
+currentFilter='none';
+texts=[];
+render();
+};
+img.src=temp.toDataURL();
+}
+
+function rotate(){
+if(!loaded)return;
+rotation=(rotation+90)%360;
+render();
+}
+
+function reset(){
+if(!loaded)return;
+rotation=0;
+texts=[];
+currentFilter='none';
+bright.value=100;
+contrast.value=100;
+gray.value=0;
+render();
+}
+
+function download(){
+if(!loaded)return alert('पहले फोटो अपलोड करो');
+let a=document.createElement('a');
+a.download='ANUR-EDITOR.png';
+a.href=canvas.toDataURL('image/png');
+a.click();
 }
 </script>
 
 </body>
-<!-- Ranu Friends Login Section -->
-<div class="box">
-<h2>🔐 Create Account</h2>
-<input type="email" id="email" placeholder="Email">
-<input type="password" id="password" placeholder="Password">
-<button onclick="createAccount()">Sign Up</button>
-<button onclick="login()">Login</button>
-<p id="message"></p>
-</div>
-
-<script>
-function createAccount(){
-let email=document.getElementById("email").value;
-let password=document.getElementById("password").value;
-if(!email || !password){
-alert("Email aur Password bhariye");
-return;
-}
-localStorage.setItem("ranuEmail",email);
-localStorage.setItem("ranuPassword",password);
-document.getElementById("message").innerText="Account created!";
-}
-
-function login(){
-let email=document.getElementById("email").value;
-let password=document.getElementById("password").value;
-if(email===localStorage.getItem("ranuEmail") &&
-password===localStorage.getItem("ranuPassword")){
-document.getElementById("message").innerText="Login successful!";
-}else{
-document.getElementById("message").innerText="Wrong details!";
-}
-}
- </script>
-
-<section class="box" id="chat">
-  <h2>💬 Ranu Friends Chat</h2>
-
-  <div id="chatMessages" style="height:200px;overflow:auto;background:#f5eaff;padding:10px;border-radius:10px">
-    <p>💜 Welcome to Ranu Friends!</p>
-  </div>
-
-  <input id="chatInput" placeholder="अपना मैसेज लिखें">
-
-  <button onclick="sendChat()">Send 💌</button>
-</section>
-
-<script>
-function sendChat(){
-  let input=document.getElementById("chatInput");
-  let msg=input.value.trim();
-
-  if(msg==="") return;
-
-  let p=document.createElement("p");
-  p.textContent="💜 You: "+msg;
-
-  document.getElementById("chatMessages").appendChild(p);
-
-  input.value="";
-}
-</script>
-<div class="box">
-<h2>👥 Find Friends</h2>
-
-<input id="searchFriend" placeholder="दोस्त का नाम खोजें">
-
-<button onclick="findFriend()">Search 🔍</button>
-
-<p id="friendResult"></p>
-
-</div>
-
-<script>
-function findFriend(){
-let name=document.getElementById("searchFriend").value.trim();
-
-if(name===""){
-document.getElementById("friendResult").innerText="नाम लिखें";
-}else{
-document.getElementById("friendResult").innerText=
-"💜 "+name+" की प्रोफाइल खोजी गई!";
-}
-}
- </script><div class="box">
-<h2>👥 Find Friends</h2>
-
-<input id="searchFriend" placeholder="दोस्त का नाम खोजें">
-
-<button onclick="findFriend()">Search 🔍</button>
-
-<p id="friendResult"></p>
-
-</div>
-
-<script>
-function findFriend(){
-let name=document.getElementById("searchFriend").value.trim();
-
-if(name===""){
-document.getElementById("friendResult").innerText="नाम लिखें";
-}else{
-document.getElementById("friendResult").innerText=
-"💜 "+name+" की प्रोफाइल खोजी गई!";
-}
-}
-</script>
-<section class="box" id="profile">
-<h2>📸 My Profile</h2>
-
-<img id="myPhoto"
-src="https://via.placeholder.com/150"
-style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
-
-<br><br>
-
-<input type="text" id="myName" placeholder="अपना नाम लिखें">
-
-<br><br>
-
-<input type="file" id="photoInput" accept="image/*">
-
-<br><br>
-
-<button onclick="saveProfile()">Save Profile 💜</button>
-
-<h3 id="showName"></h3>
-</section>
-
-<script>
-function saveProfile(){
-let name=document.getElementById("myName").value;
-let file=document.getElementById("photoInput").files[0];
-
-document.getElementById("showName").innerText=name;
-
-if(file){
-let reader=new FileReader();
-reader.onload=function(e){
-document.getElementById("myPhoto").src=e.target.result;
-};
-reader.readAsDataURL(file);
-}
-}
-</script
- <section class="box" id="notifications">
-  <h2>🔔 Notifications</h2>
-
-  <div id="notificationList">
-    <p>💜 Welcome to Ranu Friends!</p>
-  </div>
-
-  <button onclick="addNotification('💌 You have a new message!')">
-    New Message
-  </button>
-
-  <button onclick="addNotification('👥 New Friend Request!')">
-    Friend Request
-  </button>
-
-  <button onclick="addNotification('🎉 Welcome to Ranu Friends!')">
-    Welcome Alert
-  </button>
-
-  <button onclick="clearNotifications()">
-    Clear All
-  </button>
-</section>
-
-<script>
-function addNotification(message) {
-  let item = document.createElement("p");
-  item.textContent = message;
-
-  document.getElementById("notificationList")
-  .prepend(item);
-}
-
-function clearNotifications() {
-  document.getElementById("notificationList").innerHTML =
-  "<p>No new notifications 💜</p>";
-}
-</script>
-</body></html>
+ </html>
