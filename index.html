@@ -1,174 +1,324 @@
 
-
 <!DOCTYPE html>
-<html 
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anur Edit - Photo Editor</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101426;
+  color:white;
+}
+header{
+  background:linear-gradient(120deg,#6938ef,#00bcd4);
+  padding:22px 15px;
+  text-align:center;
+}
+header h1{
+  margin:0;
+  font-size:28px;
+}
+header p{
+  margin:7px 0 0;
+}
+.container{
+  max-width:650px;
+  margin:20px auto;
+  padding:15px;
+}
+.card{
+  background:#1d2540;
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:18px;
+}
+h3{
+  color:#61dcff;
+  margin-top:0;
+}
+.upload{
+  display:block;
+  background:#6938ef;
+  padding:16px;
+  text-align:center;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+input[type=file]{
+  display:none;
+}
+canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:450px;
+  object-fit:contain;
+  background:#080d1d;
+  border-radius:12px;
+  margin-top:15px;
+}
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+button{
+  border:none;
+  padding:12px 5px;
+  border-radius:9px;
+  background:#35456c;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.active{
+  background:#00a9d4;
+}
+button:active{
+  transform:scale(.97);
+}
+label{
+  display:block;
+  margin:15px 0 7px;
+}
+input[type=range]{
+  width:100%;
+  accent-color:#00d5ff;
+}
+input[type=text]{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  margin-top:8px;
+}
+input[type=color]{
+  width:100%;
+  height:40px;
+}
+.download{
+  width:100%;
+  background:linear-gradient(90deg,#6938ef,#00bcd4);
+  padding:16px;
+  font-size:17px;
+}
+footer{
+  text-align:center;
+  color:#aab5d0;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>✨ ANUR EDIT</h1>
+<p>Professional Photo Editing Studio</p>
+</header>
+
 <div class="container">
 
 <div class="card">
-<h3>📷 Upload Photo</h3>
-<input type="file" id="file" accept="image/*">
+<h3>📸 Upload Photo</h3>
+<label class="upload" for="photo">+ Select Your Photo</label>
+<input type="file" id="photo" accept="image/*">
 <canvas id="canvas"></canvas>
 </div>
 
 <div class="card">
 <h3>🎨 Photo Filters</h3>
-<button onclick="filter('none')">Normal</button>
-<button onclick="filter('grayscale(1)')">Black White</button>
-<button onclick="filter('sepia(1)')">Vintage</button>
-<button onclick="filter('contrast(1.5)')">Contrast</button>
-<button onclick="filter('saturate(2)')">Color</button>
-<button onclick="filter('brightness(1.3)')">Bright</button>
+<div class="buttons">
+<button onclick="setFilter('none',this)">Normal</button>
+<button onclick="setFilter('grayscale(100%)',this)">Black White</button>
+<button onclick="setFilter('sepia(100%)',this)">Vintage</button>
+<button onclick="setFilter('contrast(150%)',this)">Contrast</button>
+<button onclick="setFilter('saturate(200%)',this)">Color</button>
+<button onclick="setFilter('brightness(130%)',this)">Bright</button>
+</div>
 </div>
 
 <div class="card">
 <h3>☀️ Adjust Photo</h3>
+
 <label>Brightness</label>
-<input type="range" id="bright" min="50" max="200" value="100">
+<input type="range" id="brightness" min="0" max="200" value="100">
+
 <label>Contrast</label>
-<input type="range" id="contrast" min="50" max="200" value="100">
+<input type="range" id="contrast" min="0" max="200" value="100">
+
 <label>Grayscale</label>
 <input type="range" id="gray" min="0" max="100" value="0">
 </div>
 
 <div class="card">
 <h3>✍️ Add Text</h3>
-<input type="text" id="txt" placeholder="अपना टेक्स्ट लिखें">
+<input type="text" id="text" placeholder="अपना टेक्स्ट लिखें">
+
 <label>Text Color</label>
-<input type="color" id="color" value="#ffffff">
+<input type="color" id="textColor" value="#ffffff">
+
 <label>Text Size</label>
-<input type="range" id="size" min="15" max="100" value="35">
-<button onclick="addText()">ADD TEXT</button>
+<input type="range" id="textSize" min="15" max="100" value="40">
+
+<button onclick="redraw()">ADD TEXT</button>
 </div>
 
 <div class="card">
-<h3>✂️ Crop Photo</h3>
-<button onclick="crop()">SQUARE CROP</button>
+<h3>✂️ Crop & Rotate</h3>
+<div class="buttons">
+<button onclick="squareCrop()">SQUARE CROP</button>
 <button onclick="rotate()">ROTATE</button>
-<button onclick="reset()">RESET</button>
+<button onclick="resetEditor()">RESET</button>
+</div>
 </div>
 
 <div class="card">
-<button id="download" onclick="download()">⬇ DOWNLOAD PHOTO</button>
+<button class="download" onclick="downloadPhoto()">
+⬇ DOWNLOAD PHOTO
+</button>
 </div>
 
 </div>
+
+<footer>
+© 2026 ANUR EDIT | Photo Editor
+</footer>
 
 <script>
-const canvas=document.getElementById('canvas');
-const ctx=canvas.getContext('2d');
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
 let img=new Image();
 let loaded=false;
-let rotation=0;
-let texts=[];
-let currentFilter='none';
+let angle=0;
+let filter="none";
+let square=false;
 
-function render(){
-if(!loaded)return;
+let originalWidth=0;
+let originalHeight=0;
 
-let w=img.width,h=img.height;
-if(rotation%180!==0)[w,h]=[h,w];
+document.getElementById("photo").addEventListener("change",function(e){
+ const file=e.target.files[0];
+ if(!file)return;
 
-canvas.width=w;
-canvas.height=h;
-
-ctx.save();
-ctx.translate(w/2,h/2);
-ctx.rotate(rotation*Math.PI/180);
-ctx.filter=
-`brightness(${bright.value}%) contrast(${contrast.value}%) grayscale(${gray.value}%) ${currentFilter}`;
-ctx.drawImage(img,-img.width/2,-img.height/2);
-ctx.restore();
-
-ctx.filter='none';
-
-texts.forEach(t=>{
-ctx.font=`bold ${t.size}px Arial`;
-ctx.fillStyle=t.color;
-ctx.textAlign='center';
-ctx.fillText(t.text,canvas.width/2,canvas.height/2);
+ const url=URL.createObjectURL(file);
+ img.onload=function(){
+   loaded=true;
+   angle=0;
+   square=false;
+   originalWidth=img.naturalWidth;
+   originalHeight=img.naturalHeight;
+   redraw();
+   URL.revokeObjectURL(url);
+ };
+ img.src=url;
 });
+
+function setFilter(value,button){
+ filter=value;
+ document.querySelectorAll(".buttons button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ redraw();
 }
 
-file.onchange=e=>{
-let f=e.target.files[0];
-if(!f)return;
-let url=URL.createObjectURL(f);
-img.onload=()=>{
-loaded=true;
-rotation=0;
-texts=[];
-currentFilter='none';
-bright.value=100;
-contrast.value=100;
-gray.value=0;
-render();
-URL.revokeObjectURL(url);
-};
-img.src=url;
-};
+function redraw(){
+ if(!loaded)return;
 
-function filter(f){
-currentFilter=f;
-render();
+ let w=originalWidth;
+ let h=originalHeight;
+
+ let rotated=(Math.abs(angle)%180===90);
+
+ let outW=rotated?h:w;
+ let outH=rotated?w:h;
+
+ let temp=document.createElement("canvas");
+ temp.width=outW;
+ temp.height=outH;
+ let t=temp.getContext("2d");
+
+ t.save();
+ t.translate(outW/2,outH/2);
+ t.rotate(angle*Math.PI/180);
+ t.filter=filter+
+ " brightness("+document.getElementById("brightness").value+"%)"+
+ " contrast("+document.getElementById("contrast").value+"%)"+
+ " grayscale("+document.getElementById("gray").value+"%)";
+ t.drawImage(img,-w/2,-h/2,w,h);
+ t.restore();
+
+ if(square){
+   let size=Math.min(outW,outH);
+   let x=(outW-size)/2;
+   let y=(outH-size)/2;
+   canvas.width=size;
+   canvas.height=size;
+   ctx.drawImage(temp,x,y,size,size,0,0,size,size);
+ }else{
+   canvas.width=outW;
+   canvas.height=outH;
+   ctx.drawImage(temp,0,0);
+ }
+
+ const text=document.getElementById("text").value;
+ if(text){
+   let size=Number(document.getElementById("textSize").value);
+   ctx.font="bold "+size+"px Arial";
+   ctx.textAlign="center";
+   ctx.fillStyle=document.getElementById("textColor").value;
+   ctx.shadowColor="black";
+   ctx.shadowBlur=5;
+   ctx.fillText(text,canvas.width/2,canvas.height-35);
+   ctx.shadowBlur=0;
+ }
 }
 
-bright.oninput=render;
-contrast.oninput=render;
-gray.oninput=render;
-
-function addText(){
-if(!loaded)return alert('पहले फोटो अपलोड करो');
-let text=document.getElementById('txt').value;
-if(!text)return;
-texts.push({
-text:text,
-color:document.getElementById('color').value,
-size:Number(document.getElementById('size').value)
+["brightness","contrast","gray","textSize","text","textColor"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",redraw);
 });
-render();
-}
-
-function crop(){
-if(!loaded)return;
-let s=Math.min(canvas.width,canvas.height);
-let x=(canvas.width-s)/2;
-let y=(canvas.height-s)/2;
-let temp=document.createElement('canvas');
-temp.width=s;
-temp.height=s;
-temp.getContext('2d').drawImage(canvas,x,y,s,s,0,0,s,s);
-img.onload=()=>{
-rotation=0;
-currentFilter='none';
-texts=[];
-render();
-};
-img.src=temp.toDataURL();
-}
 
 function rotate(){
-if(!loaded)return;
-rotation=(rotation+90)%360;
-render();
+ if(!loaded)return alert("पहले फोटो चुनें");
+ angle=(angle+90)%360;
+ redraw();
 }
 
-function reset(){
-if(!loaded)return;
-rotation=0;
-texts=[];
-currentFilter='none';
-bright.value=100;
-contrast.value=100;
-gray.value=0;
-render();
+function squareCrop(){
+ if(!loaded)return alert("पहले फोटो चुनें");
+ square=!square;
+ redraw();
 }
 
-function download(){
-if(!loaded)return alert('पहले फोटो अपलोड करो');
-let a=document.createElement('a');
-a.download='ANUR-EDITOR.png';
-a.href=canvas.toDataURL('image/png');
-a.click();
+function resetEditor(){
+ if(!loaded)return;
+ angle=0;
+ square=false;
+ filter="none";
+ document.getElementById("brightness").value=100;
+ document.getElementById("contrast").value=100;
+ document.getElementById("gray").value=0;
+ document.getElementById("text").value="";
+ document.getElementById("textSize").value=40;
+ document.querySelectorAll(".buttons button").forEach(b=>b.classList.remove("active"));
+ redraw();
+}
+
+function downloadPhoto(){
+ if(!loaded)return alert("पहले फोटो चुनें");
+
+ const link=document.createElement("a");
+ link.download="Anur-Edit-Photo.png";
+ link.href=canvas.toDataURL("image/png");
+ link.click();
 }
 </script>
 
