@@ -32,6 +32,58 @@ footer{text-align:center;background:#101d65;color:white;padding:20px}
 </nav><div class="container"><section id="home" class="card page">
 <h2>Welcome to ANUR EDITOR</h2>
 <p>Edit your photos with simple online tools.</p>
+<h3>Photo Crop & Resize</h3>
+
+<label>Width:</label>
+<input type="number" id="newWidth" placeholder="Width">
+
+<label>Height:</label>
+<input type="number" id="newHeight" placeholder="Height">
+
+<button onclick="resizePhoto()">Resize Photo</button>
+
+<button onclick="cropPhoto()">Crop Photo</button>
+
+<script>
+function resizePhoto(){
+ if(!loaded){
+  alert("Upload photo first");
+  return;
+ }
+ let w=parseInt(document.getElementById("newWidth").value);
+ let h=parseInt(document.getElementById("newHeight").value);
+
+ if(!w || !h || w<1 || h<1){
+  alert("Enter valid width and height");
+  return;
+ }
+
+ let temp=document.createElement("canvas");
+ temp.width=w;
+ temp.height=h;
+ temp.getContext("2d").drawImage(canvas,0,0,w,h);
+
+ canvas.width=w;
+ canvas.height=h;
+ ctx.drawImage(temp,0,0);
+}
+
+function cropPhoto(){
+ if(!loaded){
+  alert("Upload photo first");
+  return;
+ }
+ let w=Math.floor(canvas.width/2);
+ let h=Math.floor(canvas.height/2);
+ let temp=document.createElement("canvas");
+ temp.width=w;
+ temp.height=h;
+ temp.getContext("2d").drawImage(canvas,0,0,w,h,0,0,w,h);
+ canvas.width=w;
+ canvas.height=h;
+ ctx.drawImage(temp,0,0);
+}
+</script>
 </section><section id="editor" class="card page">
 <h2>Photo Editor</h2>
 <input type="file" id="upload" accept="image/*"><canvas id="canvas"></canvas>
