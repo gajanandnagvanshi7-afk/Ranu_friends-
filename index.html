@@ -1,568 +1,113 @@
-<!DOCTYPE html>
-<html lang="hi">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANUR EDIT - Photo Studio</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANUR Editor</title>
+<meta name="description" content="ANUR Editor - Free online photo editing and background editing tools.">
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:#0d1224;
- color:white;
- font-family:Arial,sans-serif;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5ff;
+  color: #222;
 }
-
-header{
- text-align:center;
- padding:25px 10px;
- background:linear-gradient(120deg,#713cff,#00c9e8);
+header {
+  background: #2346c7;
+  color: white;
+  text-align: center;
+  padding: 22px;
 }
-
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0}
-
-.container{
- max-width:650px;
- margin:auto;
- padding:15px;
+nav {
+  background: #152c82;
+  padding: 15px 5px;
+  text-align: center;
 }
-
-.card{
- background:#202945;
- padding:17px;
- border-radius:15px;
- margin-bottom:17px;
+nav a {
+  color: white;
+  margin: 8px;
+  text-decoration: none;
+  font-size: 14px;
 }
-
-h3{color:#52dcff;margin-top:0}
-
-button,.upload{
- border:0;
- padding:13px 8px;
- border-radius:9px;
- background:#35476e;
- color:white;
- font-weight:bold;
- cursor:pointer;
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
 }
-
-button:active{transform:scale(.97)}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
+section {
+  margin-bottom: 35px;
+  line-height: 1.7;
 }
-
-.upload{
- display:block;
- text-align:center;
- background:linear-gradient(90deg,#713cff,#00bde0);
- padding:16px;
-}
-
-input[type=file]{display:none}
-
-canvas{
- width:100%;
- height:auto;
- display:block;
- margin-top:15px;
- border-radius:10px;
- background:#080c18;
-}
-
-label{
- display:block;
- margin:14px 0 7px;
-}
-
-input[type=range]{
- width:100%;
- accent-color:#00d9ff;
-}
-
-input[type=text]{
- width:100%;
- padding:13px;
- border:0;
- border-radius:8px;
-}
-
-input[type=color]{
- width:100%;
- height:40px;
-}
-
-.download{
- width:100%;
- padding:17px;
- font-size:17px;
- background:linear-gradient(90deg,#713cff,#00c9e8);
-}
-
-footer{
- text-align:center;
- padding:25px;
- color:#aab5cc;
+h2 { color: #2346c7; }
+footer {
+  text-align: center;
+  background: #152c82;
+  color: white;
+  padding: 20px;
 }
 </style>
 </head>
-
-<body>
-
-<header>
-<h1>✨ ANUR EDIT</h1>
-<p>Professional Photo Editing Studio</p>
-</header>
-
-<div class="container">
-
-<div class="card">
-<h3>📸 Upload Photo</h3>
-
-<label class="upload" for="photo">
-+ SELECT YOUR PHOTO
-</label>
-
-<input type="file" id="photo" accept="image/*">
-
-<canvas id="canvas"></canvas>
-</div>
-
-<div class="card">
-<h3>🎨 Photo Filters</h3>
-
-<div class="grid">
-<button onclick="setFilter('none')">Normal</button>
-<button onclick="setFilter('grayscale(100%)')">B&W</button>
-<button onclick="setFilter('sepia(100%)')">Vintage</button>
-<button onclick="setFilter('contrast(150%)')">Contrast</button>
-<button onclick="setFilter('saturate(200%)')">Color</button>
-<button onclick="setFilter('brightness(130%)')">Bright</button>
-<button onclick="setFilter('hue-rotate(90deg)')">Green</button>
-<button onclick="setFilter('hue-rotate(180deg)')">Cool</button>
-<button onclick="setFilter('sepia(50%) saturate(150%)')">Retro</button>
-<button onclick="setFilter('invert(100%)')">Invert</button>
-</div>
-</div>
-
-<div class="card">
-<h3>☀️ Adjust Photo</h3>
-
-<label>Brightness</label>
-<input type="range" id="brightness" min="0" max="200" value="100">
-
-<label>Contrast</label>
-<input type="range" id="contrast" min="0" max="200" value="100">
-
-<label>Saturation</label>
-<input type="range" id="saturation" min="0" max="200" value="100">
-
-<label>Blur</label>
-<input type="range" id="blur" min="0" max="10" value="0">
-</div>
-
-<div class="card">
-<h3>✍️ Add Text</h3>
-
-<input type="text" id="text" placeholder="अपना नाम लिखें">
-
-<label>Text Color</label>
-<input type="color" id="textColor" value="#ffffff">
-
-<label>Text Size</label>
-<input type="range" id="textSize" min="15" max="120" value="40">
-
-<button onclick="redraw()">ADD TEXT</button>
-</div>
-
-<div class="card">
-<h3>🖼️ Stylish Photo Frames</h3>
-
-<div class="grid">
-<button onclick="setFrame('none')">Normal</button>
-<button onclick="setFrame('red')">Red</button>
-<button onclick="setFrame('gold')">Gold</button>
-<button onclick="setFrame('blue')">Blue</button>
-<button onclick="setFrame('pink')">Pink</button>
-<button onclick="setFrame('white')">White</button>
-</div>
-</div>
-
-<div class="card">
-<h3>✂️ Crop & Rotate</h3>
-
-<div class="grid">
-<button onclick="squareCrop()">Square Crop</button>
-<button onclick="rotate()">Rotate</button>
-<button onclick="resetEditor()">Reset</button>
-</div>
-</div>
-
-<div class="card">
-<button class="download" onclick="downloadPhoto()">
-⬇ DOWNLOAD HD PHOTO
-</button>
-</div>
-
-</div>
-
-<footer>
-© 2026 ANUR EDIT | Photo Editing Studio
-</footer>
-
-<script>
-
-const canvas=document.getElementById("canvas");
-const ctx=canvas.getContext("2d");
-
-let img=new Image();
-let loaded=false;
-let angle=0;
-let filter="none";
-let frame="none";
-let square=false;
-
-let originalWidth=0;
-let originalHeight=0;
-
-document.getElementById("photo").onchange=function(e){
-
- const file=e.target.files[0];
- if(!file)return;
-
- const url=URL.createObjectURL(file);
-
- img.onload=function(){
-
-  loaded=true;
-  angle=0;
-  square=false;
-  filter="none";
-  frame="none";
-
-  originalWidth=img.naturalWidth;
-  originalHeight=img.naturalHeight;
-
-  resetSliders();
-  redraw();
-
-  URL.revokeObjectURL(url);
- };
-
- img.src=url;
-};
-
-function setFilter(value){
- filter=value;
- redraw();
-}
-
-function setFrame(value){
- frame=value;
- redraw();
-}
-
-function redraw(){
-
- if(!loaded)return;
-
- let w=originalWidth;
- let h=originalHeight;
-
- let rotated=Math.abs(angle)%180===90;
-
- let outW=rotated?h:w;
- let outH=rotated?w:h;
-
- let temp=document.createElement("canvas");
-
- temp.width=outW;
- temp.height=outH;
-
- let t=temp.getContext("2d");
-
- t.save();
-
- t.translate(outW/2,outH/2);
- t.rotate(angle*Math.PI/180);
-
- t.filter=
- filter+
- " brightness("+brightness.value+"%)"+
- " contrast("+contrast.value+"%)"+
- " saturate("+saturation.value+"%)"+
- " blur("+blur.value+"px)";
-
- t.drawImage(img,-w/2,-h/2,w,h);
-
- t.restore();
-
- let sx=0,sy=0,sw=outW,sh=outH;
-
- if(square){
-  sw=sh=Math.min(outW,outH);
-  sx=(outW-sw)/2;
-  sy=(outH-sh)/2;
- }
-
- canvas.width=sw;
- canvas.height=sh;
-
- ctx.drawImage(temp,sx,sy,sw,sh,0,0,sw,sh);
-
- drawFrame();
- drawText();
-
-}
-
-function drawFrame(){
-
- if(frame==="none")return;
-
- ctx.save();
-
- let colors={
- red:"#ff3030",
- gold:"#ffd700",
- blue:"#00bfff",
- pink:"#ff69b4",
- white:"#ffffff"
- };
-
- ctx.strokeStyle=colors[frame];
- ctx.lineWidth=Math.max(10,canvas.width*.025);
- ctx.strokeRect(
-  ctx.lineWidth/2,
-  ctx.lineWidth/2,
-  canvas.width-ctx.lineWidth,
-  canvas.height-ctx.lineWidth
- );
-
- ctx.restore();
-}
-
-function drawText(){
-
- let value=document.getElementById("text").value;
-
- if(!value)return;
-
- let size=Number(document.getElementById("textSize").value);
-
- ctx.save();
-
- ctx.font="bold "+size+"px Arial";
- ctx.textAlign="center";
- ctx.fillStyle=document.getElementById("textColor").value;
- ctx.shadowColor="black";
- ctx.shadowBlur=5;
-
- ctx.fillText(
-  value,
-  canvas.width/2,
-  canvas.height-40,
-  canvas.width-20
- );
-
- ctx.restore();
-}
-
-function rotate(){
-
- if(!loaded)return alert("पहले फोटो चुनें");
-
- angle=(angle+90)%360;
- redraw();
-}
-
-function squareCrop(){
-
- if(!loaded)return alert("पहले फोटो चुनें");
-
- square=!square;
- redraw();
-}
-
-function resetSliders(){
-
- brightness.value=100;
- contrast.value=100;
- saturation.value=100;
- blur.value=0;
- text.value="";
- textSize.value=40;
- textColor.value="#ffffff";
-}
-
-function resetEditor(){
-
- if(!loaded)return;
-
- angle=0;
- square=false;
- filter="none";
- frame="none";
-
- resetSliders();
- redraw();
-}
-
-[
- "brightness",
- "contrast",
- "saturation",
- "blur",
- "text",
- "textColor",
- "textSize"
-].forEach(id=>{
-
- document.getElementById(id).addEventListener("input",redraw);
-
-});
-
-function downloadPhoto(){
-
- if(!loaded)return alert("पहले फोटो चुनें");
-
- const link=document.createElement("a");
-
- link.download="ANUR-EDIT-HD.png";
-
- link.href=canvas.toDataURL("image/png");
-
- link.click();
-}
-
-</script>
-<div class="box">
-<h2>🤖 AI Background Remover</h2>
-
-<input type="file" id="bgUpload" accept="image/*">
-
-<br><br>
-
-<button onclick="removeBG()" class="upload">
-Remove Background
-</button>
-
-<p id="bgStatus"></p>
-
-<br>
-
-<img id="bgPreview" style="max-width:100%;">
-
-<br><br>
-
-<label>Background Color:</label>
-
-<input type="color" id="newBG" value="#ffffff">
-
-<br><br>
-
-<button onclick="changeBG()" class="upload">
-Change Background
-</button>
-
-<button onclick="downloadBG()" class="upload">
-Download Photo
-</button>
-
-<canvas id="bgCanvas" style="display:none;"></canvas>
-</div>
- <canvas id="bgCanvas" style="display:none;"></canvas>
- <script type="module">
-
-import removeBackground
-from "https://esm.sh/@imgly/background-removal@1.7.0";
-
-let originalBG = null;
-
-window.removeBG = async function(){
-
-const file = document.getElementById("bgUpload").files[0];
-
-if(!file){
-alert("पहले फोटो चुनें");
-return;
-}
-
-const status = document.getElementById("bgStatus");
-
-status.innerText = "AI Background Remove हो रहा है...";
-
-try{
-
-originalBG = await removeBackground(file);
-
-document.getElementById("bgPreview").src =
-URL.createObjectURL(originalBG);
-
-status.innerText = "Background हट गया!";
-
-}catch(error){
-
-console.error(error);
-status.innerText = "Error! दोबारा कोशिश करें।";
-
-}
-
-};
-
-window.changeBG = function(){
-
-if(!originalBG){
-alert("पहले Background Remove करें");
-return;
-}
-
-const img = new Image();
-
-img.onload = function(){
-
-const canvas = document.getElementById("bgCanvas");
-const ctx = canvas.getContext("2d");
-
-canvas.width = img.width;
-canvas.height = img.height;
-
-ctx.fillStyle = document.getElementById("newBG").value;
-ctx.fillRect(0,0,canvas.width,canvas.height);
-
-ctx.drawImage(img,0,0);
-
-document.getElementById("bgPreview").src =
-canvas.toDataURL("image/png");
-
-};
-
-img.src = URL.createObjectURL(originalBG);
-
-};
-
-window.downloadBG = function(){
-
-const preview = document.getElementById("bgPreview");
-
-if(!preview.src){
-alert("पहले फोटो तैयार करें");
-return;
-}
-
-const a = document.createElement("a");
-
-a.href = preview.src;
-a.download = "ANUR-EDITOR.png";
-a.click();
-
-};
-
-</script>
- 
-</body>
-  </html>
+<body><header>
+<h1>ANUR Editor</h1>
+<p>Free Online Photo Editing Tools</p>
+</header><nav>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact Us</a>
+<a href="#privacy">Privacy Policy</a>
+<a href="#terms">Terms</a>
+</nav><main><section id="home">
+<h2>Welcome to ANUR Editor</h2>
+<p>ANUR Editor is an online editing website.
+Our goal is to provide simple and useful editing tools
+for everyone.</p>
+</section><section id="about">
+<h2>About Us</h2>
+<p>Welcome to ANUR Editor.</p>
+<p>ANUR Editor is a website designed to provide
+easy-to-use online editing tools. Visitors can explore
+photo editing and creative features.</p>
+<p>Our mission is to make online editing simple,
+accessible and convenient.</p>
+</section><section id="contact">
+<h2>Contact Us</h2>
+<p>If you have questions, suggestions or feedback,
+please contact us.</p>
+<p>Email: YOUR_EMAIL@gmail.com</p>
+<p>Website: ANUR Editor</p>
+</section><section id="privacy">
+<h2>Privacy Policy</h2>
+<p>At ANUR Editor, we respect the privacy of our visitors.</p>
+<h3>Information Collection</h3>
+<p>We may collect information such as browser details
+and usage data to improve our website.</p>
+<h3>Cookies</h3>
+<p>Our website or third-party services may use cookies
+to improve user experience and display relevant ads.</p>
+<h3>Google AdSense</h3>
+<p>Third-party advertising services, including Google,
+may use cookies to display advertisements.</p>
+<h3>Third Party Links</h3>
+<p>Our website may contain links to external websites.
+We are not responsible for their privacy practices.</p>
+<h3>Contact</h3>
+<p>For privacy questions, contact us using the email
+address provided above.</p>
+</section><section id="terms">
+<h2>Terms & Conditions</h2>
+<p>By using ANUR Editor, you agree to these terms.</p>
+<h3>Website Usage</h3>
+<p>You agree to use this website lawfully and responsibly.</p>
+<h3>Content</h3>
+<p>Do not upload or edit content that violates another
+person's rights or applicable laws.</p>
+<h3>Disclaimer</h3>
+<p>We try to keep our website available and working,
+but we cannot guarantee uninterrupted service.</p>
+<h3>Changes</h3>
+<p>We may update these terms when necessary.</p>
+</section></main><footer>
+<p>© 2026 ANUR Editor. All Rights Reserved.</p>
+</footer></body>
+                      </html>
