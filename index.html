@@ -440,6 +440,128 @@ function downloadPhoto(){
 }
 
 </script>
+<div class="box">
+<h2>🤖 AI Background Remover</h2>
 
+<input type="file" id="bgUpload" accept="image/*">
+
+<br><br>
+
+<button onclick="removeBG()" class="upload">
+Remove Background
+</button>
+
+<p id="bgStatus"></p>
+
+<br>
+
+<img id="bgPreview" style="max-width:100%;">
+
+<br><br>
+
+<label>Background Color:</label>
+
+<input type="color" id="newBG" value="#ffffff">
+
+<br><br>
+
+<button onclick="changeBG()" class="upload">
+Change Background
+</button>
+
+<button onclick="downloadBG()" class="upload">
+Download Photo
+</button>
+
+<canvas id="bgCanvas" style="display:none;"></canvas>
+</div>
+ <script type="module">
+
+import removeBackground
+from "https://esm.sh/@imgly/background-removal@1.7.0";
+
+let originalBG = null;
+
+window.removeBG = async function(){
+
+const file = document.getElementById("bgUpload").files[0];
+
+if(!file){
+alert("पहले फोटो चुनें");
+return;
+}
+
+const status = document.getElementById("bgStatus");
+
+status.innerText = "AI Background Remove हो रहा है...";
+
+try{
+
+originalBG = await removeBackground(file);
+
+document.getElementById("bgPreview").src =
+URL.createObjectURL(originalBG);
+
+status.innerText = "Background हट गया!";
+
+}catch(error){
+
+console.error(error);
+status.innerText = "Error! दोबारा कोशिश करें।";
+
+}
+
+};
+
+window.changeBG = function(){
+
+if(!originalBG){
+alert("पहले Background Remove करें");
+return;
+}
+
+const img = new Image();
+
+img.onload = function(){
+
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = img.width;
+canvas.height = img.height;
+
+ctx.fillStyle = document.getElementById("newBG").value;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.drawImage(img,0,0);
+
+document.getElementById("bgPreview").src =
+canvas.toDataURL("image/png");
+
+};
+
+img.src = URL.createObjectURL(originalBG);
+
+};
+
+window.downloadBG = function(){
+
+const preview = document.getElementById("bgPreview");
+
+if(!preview.src){
+alert("पहले फोटो तैयार करें");
+return;
+}
+
+const a = document.createElement("a");
+
+a.href = preview.src;
+a.download = "ANUR-EDITOR.png";
+a.click();
+
+};
+
+</script>
+ 
 </body>
   </html>
