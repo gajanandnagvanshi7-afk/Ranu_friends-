@@ -203,5 +203,367 @@ link.href=canvas.toDataURL('image/png');
 link.click();
 }
 </script>
+ <!-- ANUR EDITOR NEW FEATURES -->
+
+<section class="card page" id="anur-account">
+<h2>🔐 Login & Signup</h2>
+
+<input id="anurName" placeholder="Your Name">
+<input id="anurPassword" type="password" placeholder="Password">
+
+<button onclick="anurSignup()">Signup</button>
+<button onclick="anurLogin()">Login</button>
+<button onclick="anurLogout()">Logout</button>
+
+<p id="anurMessage"></p>
+</section>
+
+<section class="card page" id="anur-background">
+<h2>🎨 Background Studio</h2>
+
+<input type="file" id="anurBgUpload" accept="image/*">
+
+<br>
+
+<button onclick="anurBg('#ff69b4')">Pink</button>
+<button onclick="anurBg('#168cff')">Blue</button>
+<button onclick="anurBg('#ffffff')">White</button>
+<button onclick="anurBg('#000000')">Black</button>
+<button onclick="anurBg('#00cc66')">Green</button>
+
+<canvas id="anurBgCanvas"></canvas>
+
+<button onclick="anurBgDownload()">Download Background Photo</button>
+</section>
+
+<section class="card page" id="anur-ai">
+<h2>🤖 AI Photo Editor</h2>
+
+<p>AI Virtual Try-On</p>
+
+<iframe
+src="https://huggingface.co/spaces/Nandha2017/virtual-tryon"
+width="100%"
+height="650"
+style="border:0;border-radius:12px;">
+</iframe>
+
+<p>AI editing service requires an AI connection.</p>
+</section>
+
+<script>
+
+// DEMO ACCOUNT
+
+function anurSignup(){
+
+let name=document.getElementById("anurName").value.trim();
+let pass=document.getElementById("anurPassword").value;
+
+if(!name || !pass){
+alert("Enter name and password");
+return;
+}
+
+sessionStorage.setItem("anurDemoName",name);
+sessionStorage.setItem("anurDemoPass",pass);
+
+document.getElementById("anurMessage").innerText=
+"Signup successful!";
+
+}
+
+function anurLogin(){
+
+let name=document.getElementById("anurName").value.trim();
+let pass=document.getElementById("anurPassword").value;
+
+if(
+name===sessionStorage.getItem("anurDemoName") &&
+pass===sessionStorage.getItem("anurDemoPass")
+){
+
+document.getElementById("anurMessage").innerText=
+"Welcome "+name;
+
+}else{
+
+alert("Incorrect login details");
+
+}
+
+}
+
+function anurLogout(){
+
+sessionStorage.removeItem("anurDemoName");
+sessionStorage.removeItem("anurDemoPass");
+
+document.getElementById("anurMessage").innerText=
+"Logged out";
+
+}
+
+// BACKGROUND EDITOR
+
+const anurCanvas=document.getElementById("anurBgCanvas");
+const anurCtx=anurCanvas.getContext("2d");
+
+let anurImage=new Image();
+let anurLoaded=false;
+let anurColor="#ffffff";
+
+document.getElementById("anurBgUpload").onchange=function(e){
+
+let file=e.target.files[0];
+if(!file)return;
+
+let reader=new FileReader();
+
+reader.onload=function(event){
+
+anurImage.onload=function(){
+
+anurCanvas.width=anurImage.width;
+anurCanvas.height=anurImage.height;
+
+anurLoaded=true;
+anurDraw();
+
+};
+
+anurImage.src=event.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+};
+
+function anurDraw(){
+
+if(!anurLoaded)return;
+
+anurCtx.fillStyle=anurColor;
+
+anurCtx.fillRect(
+0,0,anurCanvas.width,anurCanvas.height
+);
+
+anurCtx.drawImage(
+anurImage,0,0,
+anurCanvas.width,
+anurCanvas.height
+);
+
+}
+
+function anurBg(color){
+
+anurColor=color;
+anurDraw();
+
+}
+
+function anurBgDownload(){
+
+if(!anurLoaded){
+alert("Upload a photo first");
+return;
+}
+
+let link=document.createElement("a");
+
+link.download="ANUR-BACKGROUND.png";
+
+link.href=anurCanvas.toDataURL("image/png");
+
+link.click();
+
+}
+
+</script>
+ <!-- ANUR EDITOR NEW FEATURES -->
+
+<section class="card page" id="anur-account">
+<h2>🔐 Login & Signup</h2>
+
+<input id="anurName" placeholder="Your Name">
+<input id="anurPassword" type="password" placeholder="Password">
+
+<button onclick="anurSignup()">Signup</button>
+<button onclick="anurLogin()">Login</button>
+<button onclick="anurLogout()">Logout</button>
+
+<p id="anurMessage"></p>
+</section>
+
+<section class="card page" id="anur-background">
+<h2>🎨 Background Studio</h2>
+
+<input type="file" id="anurBgUpload" accept="image/*">
+
+<br>
+
+<button onclick="anurBg('#ff69b4')">Pink</button>
+<button onclick="anurBg('#168cff')">Blue</button>
+<button onclick="anurBg('#ffffff')">White</button>
+<button onclick="anurBg('#000000')">Black</button>
+<button onclick="anurBg('#00cc66')">Green</button>
+
+<canvas id="anurBgCanvas"></canvas>
+
+<button onclick="anurBgDownload()">Download Background Photo</button>
+</section>
+
+<section class="card page" id="anur-ai">
+<h2>🤖 AI Photo Editor</h2>
+
+<p>AI Virtual Try-On</p>
+
+<iframe
+src="https://huggingface.co/spaces/Nandha2017/virtual-tryon"
+width="100%"
+height="650"
+style="border:0;border-radius:12px;">
+</iframe>
+
+<p>AI editing service requires an AI connection.</p>
+</section>
+
+<script>
+
+// DEMO ACCOUNT
+
+function anurSignup(){
+
+let name=document.getElementById("anurName").value.trim();
+let pass=document.getElementById("anurPassword").value;
+
+if(!name || !pass){
+alert("Enter name and password");
+return;
+}
+
+sessionStorage.setItem("anurDemoName",name);
+sessionStorage.setItem("anurDemoPass",pass);
+
+document.getElementById("anurMessage").innerText=
+"Signup successful!";
+
+}
+
+function anurLogin(){
+
+let name=document.getElementById("anurName").value.trim();
+let pass=document.getElementById("anurPassword").value;
+
+if(
+name===sessionStorage.getItem("anurDemoName") &&
+pass===sessionStorage.getItem("anurDemoPass")
+){
+
+document.getElementById("anurMessage").innerText=
+"Welcome "+name;
+
+}else{
+
+alert("Incorrect login details");
+
+}
+
+}
+
+function anurLogout(){
+
+sessionStorage.removeItem("anurDemoName");
+sessionStorage.removeItem("anurDemoPass");
+
+document.getElementById("anurMessage").innerText=
+"Logged out";
+
+}
+
+// BACKGROUND EDITOR
+
+const anurCanvas=document.getElementById("anurBgCanvas");
+const anurCtx=anurCanvas.getContext("2d");
+
+let anurImage=new Image();
+let anurLoaded=false;
+let anurColor="#ffffff";
+
+document.getElementById("anurBgUpload").onchange=function(e){
+
+let file=e.target.files[0];
+if(!file)return;
+
+let reader=new FileReader();
+
+reader.onload=function(event){
+
+anurImage.onload=function(){
+
+anurCanvas.width=anurImage.width;
+anurCanvas.height=anurImage.height;
+
+anurLoaded=true;
+anurDraw();
+
+};
+
+anurImage.src=event.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+};
+
+function anurDraw(){
+
+if(!anurLoaded)return;
+
+anurCtx.fillStyle=anurColor;
+
+anurCtx.fillRect(
+0,0,anurCanvas.width,anurCanvas.height
+);
+
+anurCtx.drawImage(
+anurImage,0,0,
+anurCanvas.width,
+anurCanvas.height
+);
+
+}
+
+function anurBg(color){
+
+anurColor=color;
+anurDraw();
+
+}
+
+function anurBgDownload(){
+
+if(!anurLoaded){
+alert("Upload a photo first");
+return;
+}
+
+let link=document.createElement("a");
+
+link.download="ANUR-BACKGROUND.png";
+
+link.href=anurCanvas.toDataURL("image/png");
+
+link.click();
+
+}
+
+</script>
+
+<!-- END ANUR NEW FEATURES -->
 </body>
 </html>
