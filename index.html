@@ -48,7 +48,26 @@ footer{text-align:center;background:#101d65;color:white;padding:20px}
 <button onclick="cropPhoto()">Crop Photo</button>
 <button onclick="download()">Download Photo</button>
  <!-- NEW PHOTO EDITING TOOLS -->
+<h3>✨ Advanced Photo Tools</h3>
 
+<button onclick="autoEnhance()">🪄 Auto Enhance</button>
+
+<button onclick="blurBackground()">🌫️ Background Blur</button>
+
+<button onclick="addFrame()">🖼️ Photo Frame</button>
+
+<button onclick="addWatermark()">💧 Watermark</button>
+
+<button onclick="undoPhoto()">↩️ Undo</button>
+
+<button onclick="redoPhoto()">↪️ Redo</button>
+
+<h3>🎨 Color Effects</h3>
+
+<button onclick="colorEffect('hue')">Rainbow</button>
+<button onclick="colorEffect('warm')">Warm</button>
+<button onclick="colorEffect('cool')">Cool</button>
+<button onclick="colorEffect('none')">Normal</button>
 <h3>🔄 Rotate & Flip</h3>
 
 <button onclick="rotatePhoto()">Rotate 90°</button>
@@ -802,6 +821,129 @@ currentFilter='none';
 
 draw();
 
+}
+
+ </script>
+ <script>
+
+let anurHistory=[];
+let anurFuture=[];
+let anurEffect='none';
+
+function saveHistory(){
+if(!loaded)return;
+
+anurHistory.push(canvas.toDataURL());
+
+if(anurHistory.length>10)anurHistory.shift();
+
+anurFuture=[];
+}
+
+function undoPhoto(){
+if(anurHistory.length===0){
+alert("No previous edit");
+return;
+}
+
+anurFuture.push(canvas.toDataURL());
+
+let old=anurHistory.pop();
+restoreAnurPhoto(old);
+}
+
+function redoPhoto(){
+if(anurFuture.length===0){
+alert("Nothing to redo");
+return;
+}
+
+anurHistory.push(canvas.toDataURL());
+
+let next=anurFuture.pop();
+restoreAnurPhoto(next);
+}
+
+function restoreAnurPhoto(data){
+let image=new Image();
+
+image.onload=function(){
+canvas.width=image.width;
+canvas.height=image.height;
+ctx.drawImage(image,0,0);
+};
+
+image.src=data;
+}
+
+function autoEnhance(){
+if(!loaded)return alert("Upload photo first");
+
+saveHistory();
+
+photoBrightness=115;
+photoContrast=115;
+photoSaturation=120;
+
+draw();
+}
+
+function blurBackground(){
+if(!loaded)return alert("Upload photo first");
+
+saveHistory();
+
+currentFilter='blur(2px)';
+draw();
+}
+
+function addFrame(){
+if(!loaded)return alert("Upload photo first");
+
+saveHistory();
+
+ctx.save();
+ctx.strokeStyle="#d4af37";
+ctx.lineWidth=25;
+ctx.strokeRect(12,12,canvas.width-24,canvas.height-24);
+ctx.restore();
+}
+
+function addWatermark(){
+if(!loaded)return alert("Upload photo first");
+
+saveHistory();
+
+ctx.save();
+ctx.font="bold 35px Arial";
+ctx.fillStyle="rgba(255,255,255,0.7)";
+ctx.fillText("ANUR EDITOR",
+20,canvas.height-30);
+ctx.restore();
+}
+
+function colorEffect(type){
+if(!loaded)return alert("Upload photo first");
+
+saveHistory();
+
+if(type==='hue'){
+currentFilter='hue-rotate(120deg) saturate(150%)';
+}
+
+else if(type==='warm'){
+currentFilter='sepia(0.4) saturate(140%)';
+}
+
+else if(type==='cool'){
+currentFilter='hue-rotate(180deg) saturate(120%)';
+}
+
+else{
+currentFilter='none';
+}
+
+draw();
 }
 
  </script>
