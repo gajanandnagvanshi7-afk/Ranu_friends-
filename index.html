@@ -1,136 +1,275 @@
-<!DOCTYPE html><html lang="hi">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANUR 3D ACTION GAME</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ANUR BATTLE ROYALE 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
-h2{color:#00eaff}
-#game{height:65vh;min-height:350px;max-height:600px;position:relative;overflow:hidden;background:linear-gradient(#182c4a,#527b68 65%,#263b2c)}
-#ground{position:absolute;bottom:0;width:100%;height:35%;background:repeating-linear-gradient(90deg,#304e38 0 35px,#3a6040 35px 70px)}
-#player{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);font-size:55px;z-index:5}
-.enemy{position:absolute;font-size:40px;z-index:4}
-.bullet{position:absolute;font-size:22px;z-index:6}
-#hud{display:flex;justify-content:space-around;padding:12px;font-size:18px}
-button{background:#00bde8;color:#00121a;border:0;border-radius:12px;padding:14px 20px;font-weight:bold;font-size:17px;margin:5px}
-#controls{padding:10px}
-#message{font-size:20px;color:#ffe66d}
+body{margin:0;background:#101820;color:white;font-family:Arial;overflow:hidden}
+#hud{position:absolute;top:8px;left:0;width:100%;display:flex;justify-content:space-around;z-index:5;font-weight:bold;text-shadow:1px 1px 3px black}
+#game{width:100vw;height:100dvh}
+#menu{position:absolute;inset:0;background:#000b;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+h1{color:#00eaff;text-shadow:0 0 15px #00eaff}
+button{border:0;border-radius:12px;background:#00c9ef;color:#00121a;font-weight:bold;padding:14px 19px;margin:5px;font-size:16px}
+#controls{position:absolute;bottom:15px;left:0;width:100%;display:flex;justify-content:space-between;align-items:end;padding:15px;z-index:5;pointer-events:none}
+#joy{width:125px;height:125px;border-radius:50%;background:#ffffff44;position:relative;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:48px;height:48px;border-radius:50%;background:#00dfff;left:38px;top:38px}
+#fire{pointer-events:auto;background:#ff8c00;color:white;width:85px;height:85px;border-radius:50%}
+#message{position:absolute;top:45%;width:100%;text-align:center;font-size:24px;pointer-events:none;z-index:4}
 </style>
 </head>
 <body>
-<h2>🔥 ANUR 3D ACTION GAME 🔥</h2>
+
 <div id="hud">
-<span>Score: <b id="score">0</b></span>
-<span>Health: <b id="health">100</b></span>
-<span>Level: <b id="level">1</b></span>
+<span>❤️ <b id="health">100</b></span>
+<span>⭐ <b id="score">0</b></span>
+<span>👾 <b id="enemies">5</b></span>
 </div>
-<div id="game">
-<div id="ground"></div>
-<div id="player">🦸</div>
-<div id="message">START दबाएँ!</div>
-</div>
+
+<div id="game"></div>
+<div id="message"></div>
+
 <div id="controls">
-<button onclick="move(-1)">⬅️ LEFT</button>
-<button onclick="shoot()">🔵 FIRE</button>
-<button onclick="move(1)">RIGHT ➡️</button>
-<br>
-<button onclick="startGame()">▶ START / RESTART</button>
+<div id="joy"><div id="stick"></div></div>
+<button id="fire">FIRE</button>
 </div>
+
+<div id="menu">
+<h1>🔥 ANUR BATTLE ROYALE 🔥</h1>
+<p>3D Survival Battle</p>
+<button id="start">START GAME</button>
+<p>Mobile 3D Action Game</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <script>
-let score=0,health=100,level=1;
-let running=false,playerX=50,enemies=[],bullets=[];
-let spawnTimer,gameTimer;
-const game=document.getElementById("game");
-const player=document.getElementById("player");function move(dir){
-if(!running)return;
-playerX=Math.max(8,Math.min(92,playerX+dir*9));
-player.style.left=playerX+"%";
+const container=document.getElementById("game");
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87ceeb);
+scene.fog=new THREE.Fog(0x87ceeb,35,100);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
+camera.position.set(0,7,12);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x526b42,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(10,20,10);
+scene.add(sun);
+
+const ground=new THREE.Mesh(
+new THREE.PlaneGeometry(100,100),
+new THREE.MeshStandardMaterial({color:0x548b43})
+);
+ground.rotation.x=-Math.PI/2;
+scene.add(ground);
+
+function building(x,z,w=5,h=4,d=5){
+const b=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),
+new THREE.MeshStandardMaterial({color:0x777777})
+);
+b.position.set(x,h/2,z);
+scene.add(b);
 }
 
-function shoot(){
+building(-12,-10);
+building(12,-12,7,5,5);
+building(-15,10,6,4,6);
+building(14,12,5,6,5);
+building(0,-22,8,5,5);
+
+function character(color){
+const group=new THREE.Group();
+const body=new THREE.Mesh(
+new THREE.BoxGeometry(.8,1.2,.5),
+new THREE.MeshStandardMaterial({color})
+);
+body.position.y=1.1;
+group.add(body);
+const head=new THREE.Mesh(
+new THREE.SphereGeometry(.32,16,16),
+new THREE.MeshStandardMaterial({color:0xffc28b})
+);
+head.position.y=2;
+group.add(head);
+return group;
+}
+
+const player=character(0x00ccff);
+scene.add(player);
+player.position.set(0,0,5);
+
+let enemies=[];
+let bullets=[];
+let score=0;
+let health=100;
+let running=false;
+
+function createEnemy(){
+const e=character(0xff4444);
+e.position.set((Math.random()-.5)*35,0,-10-Math.random()*20);
+scene.add(e);
+enemies.push({mesh:e,hp:2});
+}
+
+for(let i=0;i<5;i++)createEnemy();
+
+function bullet(){
 if(!running)return;
-let b=document.createElement("div");
-b.className="bullet";
-b.innerHTML="🔵";
-b.style.left=playerX+"%";
-b.style.bottom="32%";
-game.appendChild(b);
+const b=new THREE.Mesh(
+new THREE.SphereGeometry(.15,8,8),
+new THREE.MeshBasicMaterial({color:0xffff00})
+);
+b.position.copy(player.position);
+b.position.y+=1.3;
+b.userData.life=0;
+b.userData.velocity=new THREE.Vector3(0,0,-.8);
+scene.add(b);
 bullets.push(b);
 }
 
-function spawn(){
-if(!running)return;
-let e=document.createElement("div");
-e.className="enemy";
-e.innerHTML="👾";
-e.style.left=(5+Math.random()*85)+"%";
-e.style.top="0px";
-game.appendChild(e);
-enemies.push({el:e,y:0});
-}
-
-function startGame(){
-clearInterval(spawnTimer);
-clearInterval(gameTimer);
-enemies.forEach(e=>e.el.remove());
-bullets.forEach(b=>b.remove());
-enemies=[];bullets=[];
-score=0;health=100;level=1;playerX=50;
-running=true;
-player.style.left="50%";
-document.getElementById("message").innerHTML="";
-updateHUD();
-spawnTimer=setInterval(spawn,1300);
-gameTimer=setInterval(update,40);
-}
-
-function update(){
-enemies.forEach((e,i)=>{
-e.y+=2+level*.4;
-e.el.style.top=e.y+"px";
-if(e.y>game.clientHeight*.65){
-e.el.remove();enemies.splice(i,1);
-health-=10;updateHUD();
-}
-});
-
-bullets.forEach((b,i)=>{
-let y=parseFloat(b.style.bottom)||32;
-y+=3;
-b.style.bottom=y+"%";
-if(y>95){b.remove();bullets.splice(i,1);}
-});
-
-enemies.forEach((e,i)=>{
-bullets.forEach((b,j)=>{
-let er=e.el.getBoundingClientRect();
-let br=b.getBoundingClientRect();
-if(er.left<br.right&&er.right>br.left&&er.top<br.bottom&&er.bottom>br.top){
-e.el.remove();b.remove();
-enemies.splice(i,1);bullets.splice(j,1);
-score+=10;
-level=1+Math.floor(score/100);
-updateHUD();
-}
-});
-});
-if(health<=0)endGame();
-}
-
 function updateHUD(){
-document.getElementById("score").innerText=score;
 document.getElementById("health").innerText=health;
-document.getElementById("level").innerText=level;
+document.getElementById("score").innerText=score;
+document.getElementById("enemies").innerText=enemies.length;
 }
 
 function endGame(){
 running=false;
-clearInterval(spawnTimer);
-clearInterval(gameTimer);
-document.getElementById("message").innerHTML="GAME OVER!<br>आपका Score: "+score;
+document.getElementById("menu").style.display="flex";
+document.querySelector("#menu h1").innerText="GAME OVER";
+document.querySelector("#menu p").innerText="आपका Score: "+score;
+document.getElementById("start").innerText="PLAY AGAIN";
 }
-</script>
 
+function restart(){
+score=0;
+health=100;
+enemies.forEach(e=>scene.remove(e.mesh));
+bullets.forEach(b=>scene.remove(b));
+enemies=[];
+bullets=[];
+player.position.set(0,0,5);
+for(let i=0;i<5;i++)createEnemy();
+updateHUD();
+running=true;
+document.getElementById("menu").style.display="none";
+}
+
+document.getElementById("start").onclick=restart;
+document.getElementById("fire").onclick=bullet;
+
+let dx=0,dz=0;
+function move(){
+if(!running)return;
+player.position.x+=dx*.13;
+player.position.z+=dz*.13;
+player.position.x=THREE.MathUtils.clamp(player.position.x,-25,25);
+player.position.z=THREE.MathUtils.clamp(player.position.z,-25,25);
+}
+
+const joy=document.getElementById("joy");
+const stick=document.getElementById("stick");
+
+function joystick(e){
+const r=joy.getBoundingClientRect();
+const t=e.touches?e.touches[0]:e;
+let x=t.clientX-r.left-r.width/2;
+let y=t.clientY-r.top-r.height/2;
+const max=38;
+const len=Math.hypot(x,y);
+if(len>max){x=x/len*max;y=y/len*max;}
+stick.style.left=(38+x)+"px";
+stick.style.top=(38+y)+"px";
+dx=x/max;
+dz=y/max;
+}
+
+joy.addEventListener("pointerdown",e=>{
+joy.setPointerCapture(e.pointerId);
+joystick(e);
+});
+joy.addEventListener("pointermove",e=>{
+if(e.buttons)joystick(e);
+});
+joy.addEventListener("pointerup",()=>{
+dx=0;dz=0;
+stick.style.left="38px";
+stick.style.top="38px";
+});
+
+function update(){
+if(!running)return;
+
+move();
+
+enemies.forEach((e,i)=>{
+const target=player.position;
+const direction=new THREE.Vector3().subVectors(target,e.mesh.position);
+direction.y=0;
+if(direction.length()>0){
+direction.normalize();
+e.mesh.position.addScaledVector(direction,.025);
+}
+if(e.mesh.position.distanceTo(target)<1.4){
+health-=.2;
+}
+});
+
+bullets.forEach((b,i)=>{
+b.position.add(b.userData.velocity);
+b.userData.life++;
+if(b.userData.life>55){
+scene.remove(b);
+bullets.splice(i,1);
+return;
+}
+
+enemies.forEach((e,j)=>{
+if(b.position.distanceTo(e.mesh.position.clone().add(new THREE.Vector3(0,1,0)))<1.2){
+e.hp--;
+scene.remove(b);
+bullets.splice(i,1);
+if(e.hp<=0){
+scene.remove(e.mesh);
+enemies.splice(j,1);
+score+=20;
+createEnemy();
+}
+}
+});
+});
+
+health=Math.max(0,health);
+updateHUD();
+if(health<=0)endGame();
+
+camera.position.x=player.position.x;
+camera.position.z=player.position.z+10;
+camera.position.y=7;
+camera.lookAt(player.position.x,1,player.position.z-3);
+}
+
+function animate(){
+requestAnimationFrame(animate);
+update();
+renderer.render(scene,camera);
+}
+animate();
+
+addEventListener("resize",()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
+</script>
 </body>
  </html>
