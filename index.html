@@ -1139,7 +1139,50 @@ alert(
 );
 
 }
+async function exportVideo() {
+  const video = document.getElementById("myVideo");
 
+  if (!video || !video.src) {
+    alert("Pehle video upload karo");
+    return;
+  }
+
+  if (!video.captureStream || !window.MediaRecorder) {
+    alert("Aapka browser video export support nahi karta");
+    return;
+  }
+
+  try {
+    const stream = video.captureStream();
+    const chunks = [];
+    const recorder = new MediaRecorder(stream);
+
+    recorder.ondataavailable = (e) => {
+      if (e.data.size > 0) chunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ANUR-EDITED.webm";
+      a.click();
+      URL.revokeObjectURL(url);
+      alert("Video export ho gaya!");
+    };
+
+    recorder.start();
+    await video.play();
+
+    video.onended = () => {
+      if (recorder.state === "recording") recorder.stop();
+    };
+
+  } catch (error) {
+    alert("Export nahi ho paya: " + error.message);
+  }
+ }
  </script>
 </body>
 </html>
