@@ -7,6 +7,56 @@
  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7387131037759629"
      crossorigin="anonymous"></script>
 <style>
+ /* ANUR EDITOR BEAUTIFUL INFO DESIGN */
+
+.info-card {
+    background: linear-gradient(145deg, #ffffff, #f0f4ff);
+    padding: 30px;
+    margin: 25px auto;
+    max-width: 900px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(30, 60, 150, 0.12);
+    border: 1px solid #e0e7ff;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(30, 60, 150, 0.18);
+}
+
+.info-card h2 {
+    color: #2445b5;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.info-card p {
+    color: #333;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.contact-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #2445b5, #667eea);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+@media(max-width:600px) {
+    .info-card {
+        margin: 15px 10px;
+        padding: 22px;
+    }
+
+    .info-card h2 {
+        font-size: 25px;
+    }
+}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#eef2ff;color:#222}
 header{background:#172b91;color:white;text-align:center;padding:22px}
@@ -233,19 +283,50 @@ style="width:100%;max-height:350px;background:black;border-radius:10px;">
 <button onclick="addText()">Add Text</button><br>
 <button onclick="download()">Download Photo</button>
 </section><section id="about" class="card page">
-<h2>About Us</h2>
-<p>ANUR EDITOR is an online photo editing website.
-Our mission is to make photo editing simple and easy.</p>
-</section><section id="contact" class="card page">
-<h2>Contact Us</h2>
-<p>For questions and suggestions, contact:</p>
-<p>Email: YOUR_EMAIL@gmail.com</p>
-</section><section id="privacy" class="card page">
-<h2>Privacy Policy</h2>
-<p>ANUR EDITOR respects visitor privacy.</p>
-<p>Photos selected in this basic editor are processed
-in your browser. We do not intentionally upload them
-to our server.</p>
+<section class="info-card">
+    <h2>✨ About ANUR EDITOR</h2>
+    <p>
+        Welcome to ANUR EDITOR!
+
+        ANUR EDITOR is an online photo and video
+        editing website. Our mission is to make
+        photo and video editing simple and easy
+        for everyone.
+
+        Create, edit and enjoy your creativity
+        with ANUR EDITOR.
+    </p>
+</section>
+
+<section class="info-card">
+    <h2>📩 Contact Us</h2>
+    <p>
+        Have questions or suggestions?
+        We would love to hear from you.
+    </p>
+
+    <a class="contact-btn"
+       href="mailto:gajanandnagvanshi7@gmail.com ">
+       Contact Us
+    </a>
+</section>
+
+<section class="info-card">
+    <h2>🔒 Privacy Policy</h2>
+    <p>
+        ANUR EDITOR respects visitor privacy.
+        Photos selected in the basic editor
+        are processed in your browser.
+
+        We do not intentionally upload these
+        photos to our server.
+
+        Third-party services, including
+        advertising services, may use cookies
+        according to their own privacy policies.
+    </p>
+</section>
+
 <p>Third-party services, if used, may collect information
 through cookies. Google advertising services may use
 cookies according to their own policies.</p>
